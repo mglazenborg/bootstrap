@@ -12,13 +12,13 @@ fi
 echo "==> Installing NVIDIA packages"
 sudo pacman -Syu --needed linux-headers nvidia-open-dkms lib32-nvidia-utils
 
-# Remove the kms hook to prevent the initramfs from containing the nouveau module.
-echo "==> Removing kms hook from mkinitcpio.conf"
-sudo sed -i -E '/^HOOKS=/ s/ kms([ )])/\1/' /etc/mkinitcpio.conf
-
-echo "==> Adding NVIDIA modules to the initramfs"
-echo 'MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)' |
-  sudo tee /etc/mkinitcpio.conf.d/nvidia.conf >/dev/null
+# Load the Nvidia modules early (smoother boot with Plymouth and Wayland) and
+# remove the kms hook to prevent the initramfs from containing the nouveau module.
+echo "==> Writing mkinitcpio config for NVIDIA"
+sudo tee /etc/mkinitcpio.conf.d/50-nvidia.conf >/dev/null <<'EOF'
+MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
+HOOKS=($(printf '%s\n' "${HOOKS[@]}" | grep -vx kms))
+EOF
 
 echo "==> Rebuilding initramfs"
 sudo mkinitcpio -P

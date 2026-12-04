@@ -1,4 +1,6 @@
+fprintd
 intel-media-driver
 intel-ucode
+power-profiles-daemon
 vpl-gpu-rt
 vulkan-intel
