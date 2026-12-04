@@ -1,17 +1,14 @@
-#!/usr/bin/env bash
-# Installs packages from package-lists/*.packages.
-# base is always installed; you choose desktop, laptop or skip.
-#
-# Usage: ./install-packages.sh [desktop|laptop|skip]
-#   Without an argument you are prompted.
+#!/bin/bash
+# Installs packages from package-lists.
+# base is always installed,
+# desktop or laptop optionally.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LIST_DIR="$SCRIPT_DIR/package-lists"
 
-# Enable the multilib repo (needed for lib32 packages). The -Syu below
-# syncs it.
+# Enable the multilib repo (needed for lib32 packages).
 if ! grep -q '^\[multilib\]' /etc/pacman.conf; then
   echo "==> Enabling multilib"
   sudo sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf
@@ -30,12 +27,6 @@ if ! pacman -Q yay-bin >/dev/null 2>&1; then
   (cd /tmp/yay-bin && makepkg -si)
   rm -rf /tmp/yay-bin
 fi
-
-# Print package names from a list: strips comments (full-line and inline),
-# blank lines and surrounding whitespace.
-read_list() {
-  awk '{ sub(/#.*/, ""); for (i = 1; i <= NF; i++) print $i }' "$LIST_DIR/$1.packages"
-}
 
 profile="${1:-}"
 if [[ -z "$profile" ]]; then
@@ -62,6 +53,11 @@ skip) ;;
   exit 1
   ;;
 esac
+
+# Print package names from a list: strips comments, blank lines and white space.
+read_list() {
+  awk '{ sub(/#.*/, ""); for (i = 1; i <= NF; i++) print $i }' "$LIST_DIR/$1.packages"
+}
 
 packages=()
 for list in "${lists[@]}"; do
