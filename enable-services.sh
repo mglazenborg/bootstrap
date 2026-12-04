@@ -28,3 +28,4 @@ enable_for networkmanager NetworkManager.service
 enable_for bluez bluetooth.service
 enable_for power-profiles-daemon power-profiles-daemon.service
 enable_for fwupd fwupd-refresh.timer
+enable_for pacman-contrib paccache.timer
