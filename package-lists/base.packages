@@ -27,6 +27,7 @@ kustomize
 lazydocker
 lazygit
 less
+localsend-bin
 mpv
 nautilus
 neovim
@@ -49,6 +50,7 @@ talosctl
 tmux
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
+ufw
 uwsm
 xdg-desktop-portal-hyprland
 xdg-terminal-exec
