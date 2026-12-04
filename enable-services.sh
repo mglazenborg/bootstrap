@@ -3,7 +3,11 @@
 
 set -euo pipefail
 
-BOLD=$'\e[1m' BLUE=$'\e[34m' YELLOW=$'\e[33m' RED=$'\e[31m' RESET=$'\e[0m'
+if [[ -t 1 ]]; then
+  BOLD=$'\e[1m' BLUE=$'\e[34m' YELLOW=$'\e[33m' RED=$'\e[31m' RESET=$'\e[0m'
+else
+  BOLD='' BLUE='' YELLOW='' RED='' RESET=''
+fi
 
 info() { echo "${BOLD}${BLUE}==>${RESET}${BOLD} $*${RESET}"; }
 skip() { echo "${YELLOW}-->${RESET} $*"; }
